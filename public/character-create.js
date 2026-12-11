@@ -1671,6 +1671,7 @@ function initializeProfileEditShortcut() {
 
 function applyCharacterToForm(character = {}) {
     setInputValue("field-name", character?.名前 || character?.name || "");
+    window.UnitSpritePicker.set(character?.unitSprite);
     setInputValue("field-title", character?.二つ名 || "");
     setInputValue("field-lv", character?.Lv ?? 1);
     setInputValue("field-ef", character?.Ef ?? 0);
@@ -1775,6 +1776,7 @@ function buildCharacterPayload() {
 
     const payload = {
         名前: name,
+        unitSprite: window.UnitSpritePicker.get(),
         二つ名: title,
         Lv: lv,
         Ef: ef,
@@ -1832,6 +1834,8 @@ async function submitCreateCharacter(event) {
         return;
     }
     if (isEditMode) {
+        // Never overwrite values that this form does not expose.
+        for (const key of ["持ち物", "倉庫", "転移地点", "現在地", "順番"]) delete payloadCharacter[key];
         const fixedName = normalizeText(editTargetCharacterName) || characterName;
         payloadCharacter.名前 = fixedName;
         editTargetCharacterName = fixedName;
@@ -1898,6 +1902,7 @@ async function initializeCreatePage() {
     initializeCreateTabs();
     initializeHeaderTabShortcuts();
     initializeProfileEditShortcut();
+    window.UnitSpritePicker.initialize();
     initializeClassPickerModal();
     initializeDisplayMirrors();
     setCreateHelpMessage("");
@@ -1905,7 +1910,11 @@ async function initializeCreatePage() {
     initializeAttributeListModal();
     await loadClassNameOptions();
     await loadMagicRealmOptions();
-    await loadEditCharacterIfNeeded();
+    const editLoaded = await loadEditCharacterIfNeeded();
+    if (!editLoaded) {
+        document.getElementById("create-submit").disabled = true;
+        document.getElementById("unit-sprite-open").disabled = true;
+    }
     syncPrimaryAttributeLabel();
     document.getElementById("create-cancel")?.addEventListener("click", () => {
         window.location.href = "character-list.html";

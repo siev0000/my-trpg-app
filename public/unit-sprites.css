@@ -1,0 +1,49 @@
+.unit-sprite {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 72px;
+    height: 72px;
+    aspect-ratio: 1;
+    background-color: #e1eaf4;
+    background-repeat: no-repeat;
+    border: 1px solid #cbd9e9;
+    border-radius: 6px;
+    overflow: hidden;
+    color: #576f89;
+    font-size: 12px;
+    font-weight: 700;
+}
+.unit-sprite.has-sprite { background-color: #f5f8fc; }
+.unit-picker-toolbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 10px; border: 1px solid #b58b4c;
+    border-radius: 8px; background: #f5f0e2; color: #3f2e18;
+}
+.unit-picker-toolbar .unit-sprite { width: 54px; height: 54px; }
+.unit-picker-summary { flex: 1; min-width: 0; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.unit-picker-summary span { font-size: 16px; }
+.unit-picker-toolbar button { font: inherit; padding: 8px 12px; cursor: pointer; border: 1px solid #b58b4c; border-radius: 6px; background: #fff; }
+#unit-sprite-dialog {
+    box-sizing: border-box; width: min(600px, calc(100% - 24px)); max-height: calc(100% - 24px);
+    margin: auto; padding: 16px; border: 1px solid #cbd9e9; border-radius: 12px;
+    background: #fff; color: #21364f; overflow: auto; font: 16px/1.4 "Yu Gothic UI", Meiryo, sans-serif;
+}
+#unit-sprite-dialog::backdrop { background: #10192799; }
+#unit-sprite-dialog h2 { margin: 0 0 12px; font-size: 20px; }
+#unit-sprite-dialog label { display: block; margin-top: 8px; font-weight: bold; }
+#unit-sprite-dialog select { width: 100%; min-height: 40px; font: inherit; }
+#unit-sprite-hint { font-size: 13px; color: #465c72; }
+#unit-sprite-grid { display: grid; gap: 6px; }
+#unit-sprite-grid button {
+    min-width: 0; display: grid; gap: 3px; padding: 4px;
+    background: #f5f8fc; color: #21364f; border: 2px solid #cbd9e9;
+    border-radius: 6px; cursor: pointer; font: inherit; text-align: center;
+}
+#unit-sprite-grid .unit-sprite { width: 100%; height: auto; border: none; }
+#unit-sprite-grid button[aria-pressed="true"] { background: #dcebff; border-color: #315d8e; }
+.unit-picker-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.unit-picker-actions button { min-height: 42px; flex: 1; cursor: pointer; font: inherit; }
+#unit-sprite-confirm { background: #315d8e; color: white; border: 1px solid #315d8e; border-radius: 5px; }
+#unit-sprite-confirm:disabled { opacity: .5; cursor: not-allowed; }

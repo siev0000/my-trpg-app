@@ -1,4 +1,4 @@
-﻿
+
 .bottom {
   grid-area: bottom;
   background-color: #1d3557;
@@ -941,4 +941,12 @@ tbody tr:hover {
   width: 100%;
 }
 
+
+
+/* Existing skill table types, sorting and click handlers are retained. */
+#app-stage #skill-container { width: 100%; margin: 0; padding-top: 0; }
+#app-stage #skill-right { padding: 8px; background: #fff; border: 1px solid #cbd9e9; border-radius: 7px; }
+#app-stage .tab-menu-skill { margin: 2px 0 8px; gap: 4px; padding: 5px; background: #f5f8fc; box-shadow: none; }
+#app-stage .tab-button-skill { border-color: #cbd9e9; }
+#app-stage .tab-button-skill.active { background: #315d8e; color: #fff; }
 

@@ -182,3 +182,13 @@
     background-color: #cfa200;
 }
 
+
+/* Battle only: preserve the existing HP/MP/ST meters and their numeric overlays. */
+#app-stage #character-info-container { padding: 4px; scrollbar-gutter: stable; }
+#app-stage #character-list { gap: 7px; }
+#app-stage .character-container { width: 100%; padding: 8px; gap: 3px; border-color: #cbd9e9; box-shadow: none; background: #fff; }
+#app-stage .character-container.selected { border: 2px solid #315d8e; background: #dcebff; padding: 7px; box-shadow: none; }
+#app-stage .character-container .character-name { width: auto; margin-left: 0; overflow-wrap: anywhere; color: #21364f; font-size: 17px; }
+#app-stage .character-container .status-bar label { margin-left: 0; width: 24px; font-size: 14px; }
+#app-stage .character-container .progress-value { font-size: 12px; }
+

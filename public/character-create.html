@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>キャラクター作成 - TRPG</title>
     <link rel="stylesheet" href="character-create.css">
+    <link rel="stylesheet" href="unit-sprites.css">
 </head>
 <body>
     <div id="app-scale-root">
@@ -16,6 +17,12 @@
                         <input id="field-name" name="name" type="text" required maxlength="40" placeholder="名前を入力" />
                         <button id="create-submit" type="submit" class="create-btn">作成完了</button>
                         <button id="open-profile-editor-button" type="button" class="profile-btn" hidden>プロフィール</button>
+                    </div>
+
+                    <div class="unit-picker-toolbar">
+                        <span id="unit-sprite-preview" class="unit-sprite" aria-hidden="true">未設定</span>
+                        <div class="unit-picker-summary"><strong>ユニット画像</strong><span id="unit-sprite-summary">未設定</span></div>
+                        <button type="button" id="unit-sprite-open">画像を選ぶ</button>
                     </div>
 
                     <div class="tabs" role="tablist" aria-label="作成タブ">
@@ -289,6 +296,22 @@
         </section>
     </div>
 
+    <dialog id="unit-sprite-dialog" aria-labelledby="unit-sprite-title">
+        <h2 id="unit-sprite-title">ユニット画像選択</h2>
+        <label for="unit-sprite-sheet">画像素材</label>
+        <select id="unit-sprite-sheet"></select>
+        <label for="unit-sprite-columns">分割形式</label>
+        <select id="unit-sprite-columns"><option value="4">4 × 3</option><option value="3">3 × 3</option></select>
+        <p id="unit-sprite-hint" aria-live="polite"></p>
+        <div id="unit-sprite-grid" aria-label="ユニット画像一覧"></div>
+        <div class="unit-picker-actions">
+            <button type="button" id="unit-sprite-clear">未設定にする</button>
+            <button type="button" id="unit-sprite-cancel">キャンセル</button>
+            <button type="button" id="unit-sprite-confirm" disabled>決定</button>
+        </div>
+    </dialog>
+    <script src="unit-sprites.js"></script>
+    <script src="unit-sprite-picker.js"></script>
     <script src="character-create.js"></script>
 </body>
 </html>

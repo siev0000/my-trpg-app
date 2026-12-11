@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  encoding:
+  encoding-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,3 +14,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm run check:mojibake
+      - run: node --test tests/unit-sprites.test.js
+      - run: node --check public/unit-sprites.js
+      - run: node --check public/unit-sprite-picker.js
+      - run: node --check public/app.js
+      - run: node --check public/character-create.js
+      - run: node --check public/js/tabContainer.js
+      - run: node --check routes/api.js
+      - run: npm ci
+      - run: npm run build

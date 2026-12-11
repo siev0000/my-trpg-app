@@ -1,4 +1,4 @@
-﻿// 基礎値と上昇値のデータ保持
+// 基礎値と上昇値のデータ保持
 let baseValues = {};
 let increaseValues = {};
 
@@ -777,13 +777,13 @@ function updateToggleButtonUI() {
     const toggleButton = document.getElementById("toggle-button");
     if (!toggleButton) return;
 
-    toggleButton.classList.toggle("is-total", isTotalView);
-    toggleButton.setAttribute("aria-pressed", isTotalView ? "true" : "false");
-    toggleButton.textContent = isTotalView
-        ? "合計値表示中（基礎値へ）"
-        : "基礎値表示中（合計値へ）";
+    toggleButton.setAttribute("aria-pressed", String(isTotalView));
+    document.getElementById("toggle-base-button")?.setAttribute("aria-pressed", String(!isTotalView));
 }
 
+function setTotalView(value) {
+    if (isTotalView !== Boolean(value)) toggleTotalView();
+}
 function toggleTotalView() {
     isTotalView = !isTotalView;
     window.DebaglogSet?.("合計値表示の切り替え関数 : ", bodyType)

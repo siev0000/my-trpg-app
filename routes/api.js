@@ -1,7 +1,8 @@
-﻿const express = require('express');
+const express = require('express');
 const router = express.Router();
 const fs = require('fs');
 const path = require('path');
+const UnitSprites = require('../public/unit-sprites');
 const readline = require('readline');
 const { getAppDataRoot, getLogsDirPath, getMongoConfig } = require('../storage/config');
 const { withMongoClient } = require('../storage/mongo-client');
@@ -952,6 +953,7 @@ function buildCharacterSummary(characterData) {
     if (!characterData || typeof characterData !== 'object') return null;
     return {
         名前: pickFirstValue(characterData, FIELD_KEYS.name),
+        unitSprite: UnitSprites.normalize(characterData.unitSprite),
         二つ名: pickFirstValue(characterData, FIELD_KEYS.title),
         Lv: characterData.Lv,
         Ef: characterData.Ef,
@@ -3180,7 +3182,12 @@ router.post('/character/create', async (req, res) => {
             return res.status(404).json({ success: false, message: 'user not found' });
         }
 
+        const spriteInput = req.body?.character?.unitSprite;
+        if (spriteInput != null && !UnitSprites.normalize(spriteInput)) {
+            return res.status(400).json({ success: false, message: 'invalid unit sprite' });
+        }
         const characterDoc = buildCreateCharacterDocument(req.body?.character);
+        characterDoc.unitSprite = UnitSprites.normalize(spriteInput);
         const characterName = normalizeText(characterDoc?.名前);
         if (!characterName) {
             return res.status(400).json({ success: false, message: 'character name is required' });
@@ -3300,7 +3307,17 @@ router.post('/character/update', async (req, res) => {
             return res.status(404).json({ success: false, message: 'character not found' });
         }
 
-        const nextCharacterDoc = buildCreateCharacterDocument(req.body?.character);
+        const rawCharacter = req.body?.character || {};
+        const hasSprite = Object.prototype.hasOwnProperty.call(rawCharacter, 'unitSprite');
+        if (hasSprite && rawCharacter.unitSprite !== null && !UnitSprites.normalize(rawCharacter.unitSprite)) {
+            return res.status(400).json({ success: false, message: 'invalid unit sprite' });
+        }
+        const nextCharacterDoc = buildCreateCharacterDocument(rawCharacter);
+        if (hasSprite) nextCharacterDoc.unitSprite = UnitSprites.normalize(rawCharacter.unitSprite);
+        // The edit form does not edit inventory, location, equipment or ordering.
+        for (const key of ['持ち物', '倉庫', '転移地点', '現在地', '順番', ...CHARACTER_EQUIP_SLOT_KEYS]) {
+            if (!Object.prototype.hasOwnProperty.call(rawCharacter, key)) delete nextCharacterDoc[key];
+        }
         const requestName = normalizeText(nextCharacterDoc?.名前);
         if (requestName && requestName !== characterName) {
             return res.status(400).json({ success: false, message: 'renaming character is not supported' });

@@ -62,6 +62,10 @@ const currentPageMode = String(document.body?.dataset?.page || "").trim().toLowe
 const isCharacterListPage = currentPageMode === "character-list";
 
 function updateScreenScale() {
+    if (isCharacterListPage) {
+        document.documentElement.style.setProperty("--app-scale", "1");
+        return;
+    }
     const rootStyle = getComputedStyle(document.documentElement);
     const cssWidth = Number(String(rootStyle.getPropertyValue("--design-width") || "").trim());
     const cssHeight = Number(String(rootStyle.getPropertyValue("--design-height") || "").trim());
@@ -263,6 +267,7 @@ function buildCharacterSummaryFromRaw(character = {}) {
     const source = character && typeof character === "object" ? character : {};
     return {
         名前: source?.名前 ?? source?.name ?? "",
+        unitSprite: window.UnitSprites?.normalize(source.unitSprite) || null,
         二つ名: source?.二つ名 ?? "",
         Lv: source?.Lv ?? 0,
         Ef: source?.Ef ?? 0,
@@ -674,9 +679,11 @@ function displayCharacterNames(characters) {
         setCharacterSidebarTitle(character?.名前 || character?.name || "");
         if (activeCharacterRowElement && activeCharacterRowElement !== rowElement) {
             activeCharacterRowElement.classList.remove("active");
+            activeCharacterRowElement.querySelector(".character-detail-button")?.setAttribute("aria-pressed", "false");
         }
         activeCharacterRowElement = rowElement;
         rowElement.classList.add("active");
+        rowElement.querySelector(".character-detail-button")?.setAttribute("aria-pressed", "true");
         renderCharacterSidebar(character);
         updateStartButtonState();
     };
@@ -687,11 +694,28 @@ function displayCharacterNames(characters) {
 
         const checkbox = document.createElement("input");
         checkbox.type = "checkbox";
-        checkbox.setAttribute("aria-label", "ストーリーで使用する");
+        checkbox.setAttribute("aria-label", (character?.名前 || character?.name || "キャラクター") + "をストーリーで使用する");
 
+        const detailButton = document.createElement("button");
+        detailButton.type = "button";
+        detailButton.className = "character-detail-button";
+        detailButton.setAttribute("aria-pressed", "false");
+        const sprite = document.createElement("span");
+        sprite.setAttribute("aria-hidden", "true");
+        window.UnitSprites.render(sprite, character?.unitSprite);
+        const information = document.createElement("span");
+        information.className = "character-card-info";
         const label = document.createElement("span");
         label.className = "character-name";
         label.textContent = character?.名前 || character?.name || "不明";
+        const meta = document.createElement("span");
+        meta.className = "character-card-meta";
+        meta.textContent = "Lv." + (character?.Lv ?? "-") + "　Ef." + (character?.Ef ?? "-");
+        const state = document.createElement("span");
+        state.className = "character-card-state";
+        state.textContent = "詳細表示中";
+        information.append(label, meta, state);
+        detailButton.append(sprite, information);
 
         const pickLabel = document.createElement("label");
         pickLabel.className = "character-pick";
@@ -729,7 +753,7 @@ function displayCharacterNames(characters) {
             setActiveCharacter(character, li);
         });
 
-        li.appendChild(label);
+        li.appendChild(detailButton);
         li.appendChild(pickLabel);
         characterList.appendChild(li);
 

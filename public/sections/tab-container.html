@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
@@ -18,8 +18,10 @@
 
         <!-- ステータスタブコンテンツ -->
         <div id="status" class="tab-content active">
-            <div></div>
-            <button id="toggle-button" class="toggle-button" onclick="toggleTotalView()">基礎値表示/合計値表示</button>
+            <div class="status-view-switch" role="group" aria-label="能力値表示">
+                <button id="toggle-base-button" type="button" aria-pressed="false" onclick="setTotalView(false)">基礎値</button>
+                <button id="toggle-button" type="button" aria-pressed="true" onclick="setTotalView(true)">合計値</button>
+            </div>
             <div id="stats-container">
                 <!-- 基本ステータス -->
                 <div id="basic-stats" class="stats-category">
