@@ -83,3 +83,40 @@ npm run build
 - 検索・絞り込み・ソート、分類件数、操作中キャラ名、独立スクロールを改善候補とする。説明全文を確認できる経路を残す。
 - タイプ2のRank切り上げ表示、属性アイコンと説明/P/CTの重なり、最大530px固定、取得失敗時の表示、全分類再描画・表示設定初期化、HTML埋め込みの扱いを確認する。戦闘計算式は変更しない。
 - SVGはチャット内のカード案の座標・文言を再現した設計資料であり、実画面ではない。今回は資料のみ更新。
+
+## 選択中スキル詳細モーダルの改善方針（2026-12-14 JST・承認済み）
+
+![縦長・詳細モーダル](ui/skill-detail-modal-portrait.svg)
+
+![横長・詳細モーダル](ui/skill-detail-modal-landscape.svg)
+
+- 対象は public/js/components/SkillSetModal.vue。戦闘タブの詳細（manage）、スキルセット先選択（select）、GM送信前確認（send）の共用モーダル。
+- 縦長では消費予定、攻撃手段・全力、使用セット、5枠のスキル表、A/M比較表、フッターの順。横長では上部に消費予定と設定、下部左にスキル表・説明、右に合計値を配置。固定720×1100px・表550pxの見直し。
+- HP/MP/STは通常戦闘タブに重複表示しないが、このモーダルでは消費予定確認のため現在/最大・消費後・差分・ゲージ・調整を維持する。
+- 攻撃手段と全力の切替、使用中セットの選択・登録・名前変更・アイコン、条件P、説明全文、既存の計算内訳を維持。
+- A/S/Q1/Q2/Mの5枠、技名/ルビ、威力・守り・状態・属性、詳細・解除を明示。横長では説明欄も確保。選択モードのセット先制約を維持し、確定操作を明確にする。
+- A/Mの合計値、威力、属性、守り、状態、攻撃回数、Cr威力、Cr率、ダメージブレ、防御/魔法貫通、全力合計倍率を維持し、同じ項目で比較する。横長図は構成の概略であり省略表示された計算項目も実装で削除しない。計算式は変更しない。計算内訳はホバーだけでなくクリック/タップでも確認可能にする。
+- 管理モードの操作は現状即時反映のため「閉じる」を基本とする。キャンセル時の取り消しを保証するように見せない。選択/送信モードは既存の確定・キャンセル・ダイス設定・送信操作を維持して整理する。即時反映と取り消しの詳細設計は実装時に確認する。
+- 縦長/横長切替時の状態保持、条件Pや説明の重なり、長い技名、処理中の二重操作、失敗時の表示、登録セット切替、モーダルのフォーカス・スクロールをテストする。
+
+## UI設計図一覧
+
+確定方針と実装参考を区別する。各SVGはチャット内の設計図を独立した静的SVGに再構成したもの（実画面キャプチャではない）。配色は読みやすい白背景/濃色文字を明示。動作・実データ・ピクセル完全一致を保証するものではない。
+
+| ファイル | 位置付け |
+|---|---|
+| [battle-responsive-layout.svg](ui/battle-responsive-layout.svg) | 確定：縦長/横長の3領域配置 |
+| [battle-landscape-layout.svg](ui/battle-landscape-layout.svg) | 確定方針のPC全体配置参考。スキル表等は新しい個別案優先 |
+| [ability-four-columns.svg](ui/ability-four-columns.svg) | 確定：4列維持。項目省略や数値は図示例のみ |
+| [battle-tab-approved.svg](ui/battle-tab-approved.svg) | 確定：戦闘タブ・ダイス最新2件 |
+| [dice-log-tab-reference.svg](ui/dice-log-tab-reference.svg) | ログ専用タブ参考。上段の最新1件は旧案 |
+| [battle-landscape-battle-tab-reference.svg](ui/battle-landscape-battle-tab-reference.svg) | 横長で戦闘タブを開いた参考（ログ分離前）。最新2件・別タブ方針優先 |
+| [skill-list-card.svg](ui/skill-list-card.svg) | カード形式了承済み。タイプ1/2の扱い未確定 |
+| [skill-list-type1-type2-reference.svg](ui/skill-list-type1-type2-reference.svg) | 現行2形式の比較参考 |
+| [skill-detail-modal-portrait.svg](ui/skill-detail-modal-portrait.svg) | 確定：詳細モーダル縦長 |
+| [skill-detail-modal-landscape.svg](ui/skill-detail-modal-landscape.svg) | 確定：詳細モーダル横長 |
+| [skill-detail-modal-current-reference.svg](ui/skill-detail-modal-current-reference.svg) | 現行構成比較用 |
+| [character-card-comparison.svg](ui/character-card-comparison.svg) | キャラカード改善候補（チェック欄の圧縮等は未確定） |
+| [unit-sprite-grid-reference.svg](ui/unit-sprite-grid-reference.svg) | 画像分割方式参考。分割数のみで用途を判断しない |
+
+図の仮データ、技名、数値をアプリの初期値にしない。矛盾がある場合は最新版の確定方針と既存の戦闘仕様を優先する。今コミットは設計資料のみ、ソース・Figma・公開環境は変更しない。
